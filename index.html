@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Khat 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#fff0f5,#ffd6e7,#fbc2d9);
+ color:#a64270;text-align:center;
+ overflow-x:hidden;
+}
+.container{max-width:440px;margin:auto;padding:35px 20px 50px}
+h1{font-size:29px;margin:10px 0}
+.subtitle{font-size:15px;line-height:1.8}
+.stickers{font-size:30px;margin:20px 0;letter-spacing:7px}
+.envelope{
+ position:relative;width:270px;height:175px;
+ margin:100px auto 55px;
+ background:#f5a1bf;border-radius:8px;
+ box-shadow:0 15px 30px #b84c7950;
+ cursor:pointer;perspective:800px;
+}
+.env-back{position:absolute;inset:0;background:#e982aa;border-radius:8px}
+.flap{
+ position:absolute;inset:0;background:#ed79a2;
+ clip-path:polygon(0 0,100% 0,50% 62%);
+ transform-origin:top;transition:transform .8s;z-index:4;
+}
+.env-front{
+ position:absolute;inset:0;background:#f6a9c5;
+ clip-path:polygon(0 100%,0 0,50% 55%,100% 0,100% 100%);z-index:3;
+}
+.heart-seal{
+ position:absolute;z-index:5;top:62px;
+ left:calc(50% - 20px);font-size:40px;transition:.4s;
+}
+.letter{
+ position:absolute;bottom:5px;left:10px;width:250px;height:145px;
+ background:#fffafb;border-radius:9px;padding:15px;z-index:2;
+ transition:transform .9s,height .9s;
+ display:flex;align-items:center;justify-content:center;font-size:19px;
+}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{transform:translateY(-155px);height:205px;z-index:2}
+.envelope.open .heart-seal{opacity:0}
+button{
+ border:0;padding:14px 25px;border-radius:30px;
+ background:#e75e94;color:white;font-size:16px;
+ box-shadow:0 5px 15px #c95b8a50;cursor:pointer;
+}
+#letterContent{
+ display:none;background:#fffafd;padding:25px 20px;
+ border-radius:22px;box-shadow:0 8px 25px #b84c7925;
+ margin-top:20px;line-height:2;animation:fade .8s;
+}
+#letterContent h2{color:#d94e89}
+.message{font-size:17px;white-space:pre-line;line-height:2.1}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.float{
+ position:fixed;bottom:-40px;font-size:22px;
+ pointer-events:none;animation:rise 7s linear infinite;opacity:.7;
+}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.footer{margin-top:35px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="stickers">🐻 🎀 🐰</div>
+ <h1>For My Khat 💗</h1>
+ <p class="subtitle">A little surprise made just for you... 🌷</p>
+ <div class="stickers">💌 ✨ 💕</div>
+
+ <div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="env-back"></div>
+  <div class="letter">💌<br>For you, Khat ♡</div>
+  <div class="flap"></div>
+  <div class="env-front"></div>
+  <div class="heart-seal">💗</div>
+ </div>
+
+ <button onclick="openLetter()">Open Your Letter 💌</button>
+
+ <div id="letterContent">
+  <div style="font-size:35px">🐻 🎀 🐰</div>
+  <h2>Dear Khat 💗</h2>
+  <div class="message">ခရီးသွားရင်း ပျော်နေရဲ့လား။ ကိုယ်တော့ အရမ်းလွမ်းနေပြီနော်။ 🥺
+
+သွားမယ့်နေရာကို မရောက်သေးဘူးလား။ လမ်းခရီးမှာလည်း ဂရုစိုက်ဦးနော်။ ကိုယ့်ဆီကိုလည်း မြန်မြန်ပြန်လာခဲ့တော့။ 💕
+
+အရမ်းလွမ်းနေလို့ အာဘွားလေးတစ်ခုပေးပါဦးနော်။ 😘💋</div>
+  <p style="font-size:28px">😘 💋 💗</p>
+  <p>Love you, Khat. ♡</p>
+  <div style="font-size:30px">🌷 🧸 🌸</div>
+ </div>
+ <div class="footer">Made with love, just for Khat 💗</div>
+</div>
+<script>
+function openLetter(){
+ document.getElementById('envelope').classList.add('open');
+ document.getElementById('letterContent').style.display='block';
+}
+const emojis=['💗','💕','🌸','✨','🎀'];
+function makeHeart(){
+ const el=document.createElement('div');
+ el.className='float';
+ el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+ el.style.left=Math.random()*95+'vw';
+ el.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),10000);
+}
+setInterval(makeHeart,900);
+</script>
+</body>
+</html>
